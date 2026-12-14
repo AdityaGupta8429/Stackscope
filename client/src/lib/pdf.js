@@ -60,6 +60,9 @@ export function buildPdf(report, performance = {}) {
   doc.setFillColor(...COBALT).triangle(18, 20.5, 22, 18.5, 26, 20.5, 'F').triangle(18, 20.5, 22, 22.5, 26, 20.5, 'F');
   doc.setDrawColor(...COBALT).setLineWidth(0.5).lines([[4, 2], [4, -2]], 18, 23).lines([[4, 2], [4, -2]], 18, 25.5);
   doc.setFont('helvetica', 'bold').setFontSize(13).setTextColor(...INK).text('STACKSCOPE', 29, 23.5);
+  // Make the brand mark and wordmark clickable in exported PDFs.
+  // The PDF points to the same origin that generated the report.
+  doc.link(17, 16, 48, 11, { url: window.location.origin });
   doc.setFont('times', 'italic').setFontSize(10).setTextColor(...MUTED).text("Understand what's behind every website.", PAGE.w - PAGE.m, 23.5, { align: 'right' });
   y = 34;
   write(report.host, { size: 24, style: 'bold', gap: 3 });
