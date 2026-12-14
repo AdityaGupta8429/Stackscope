@@ -62,7 +62,7 @@ export function buildPdf(report, performance = {}) {
   doc.setFont('helvetica', 'bold').setFontSize(13).setTextColor(...INK).text('STACKSCOPE', 29, 23.5);
   // Make the brand mark and wordmark clickable in exported PDFs.
   // The PDF points to the same origin that generated the report.
-  doc.link(17, 16, 48, 11, { url: window.location.origin });
+  doc.link(17, 16, 48, 11, { url: 'https://stackscope-063n.onrender.com/' });
   doc.setFont('times', 'italic').setFontSize(10).setTextColor(...MUTED).text("Understand what's behind every website.", PAGE.w - PAGE.m, 23.5, { align: 'right' });
   y = 34;
   write(report.host, { size: 24, style: 'bold', gap: 3 });
