@@ -71,6 +71,7 @@ export function Footer() {
     ['Product', [['Scan a website', '/#scanner'], ['Compare', '/compare'], ['History', '/history']]],
     ['Reference', [['Technology Database', '/database'], ['About', '/about']]],
     ['Legal', [['Privacy', '/privacy'], ['Terms', '/terms']]],
+    ['Studio', [['Aetherix Studio', 'https://aetherix.oneapp.dev/']]],
   ];
   return (
     <footer className="mt-28 border-t border-line bg-panel">
@@ -83,7 +84,7 @@ export function Footer() {
           <nav key={title} aria-label={title}>
             <p className="label mb-4">{title}</p>
             <ul className="space-y-2">
-              {links.map(([label, to]) => <li key={to}><Link to={to} className="navlink">{label}</Link></li>)}
+              {links.map(([label, to]) => <li key={to}>{to.startsWith('https://') ? <a href={to} target="_blank" rel="noopener noreferrer" className="navlink">{label}</a> : <Link to={to} className="navlink">{label}</Link>}</li>)}
             </ul>
           </nav>
         ))}
